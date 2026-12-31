@@ -1,0 +1,29 @@
+{
+  "name": "app-1-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cross-platform iOS & Android WebView mobile app monorepo (Expo + Vite/React)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n WEB,MOBILE -c cyan,magenta \"npm run dev:web\" \"npm run dev:mobile\"",
+    "dev:web": "npm --workspace=@app1/web run dev",
+    "dev:mobile": "npm --workspace=@app1/mobile run start",
+    "mobile:ios": "npm --workspace=@app1/mobile run ios",
+    "mobile:android": "npm --workspace=@app1/mobile run android",
+    "build:web": "npm --workspace=@app1/web run build",
+    "preview:web": "npm --workspace=@app1/web run preview",
+    "typecheck": "npm --workspace=@app1/shared run typecheck && npm --workspace=@app1/web run typecheck && npm --workspace=@app1/mobile run typecheck",
+    "eas:build:preview": "npm --workspace=@app1/mobile run eas:build:preview",
+    "eas:build:prod": "npm --workspace=@app1/mobile run eas:build:prod",
+    "eas:submit:prod": "npm --workspace=@app1/mobile run eas:submit:prod"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

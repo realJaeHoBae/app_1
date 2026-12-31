@@ -1,0 +1,58 @@
+name: Build & Submit Mobile App (Expo EAS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'Target platform'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - ios
+          - android
+      profile:
+        description: 'EAS build profile'
+        required: true
+        default: 'preview'
+        type: choice
+        options:
+          - preview
+          - production
+      auto_submit:
+        description: 'Automatically submit to App Store / Google Play (production only)'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  eas-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Setup Expo and EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Trigger EAS cloud build
+        working-directory: apps/mobile
+        run: |
+          if [ "${{ inputs.auto_submit }}" = "true" ] && [ "${{ inputs.profile }}" = "production" ]; then
+            eas build --platform ${{ inputs.platform }} --profile ${{ inputs.profile }} --auto-submit --non-interactive --no-wait
+          else
+            eas build --platform ${{ inputs.platform }} --profile ${{ inputs.profile }} --non-interactive --no-wait
+          fi

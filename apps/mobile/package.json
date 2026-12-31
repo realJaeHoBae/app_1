@@ -1,0 +1,31 @@
+{
+  "name": "@app1/mobile",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "private": true,
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "eas:build:preview": "npx eas-cli build --profile preview --platform all",
+    "eas:build:prod": "npx eas-cli build --profile production --platform all",
+    "eas:submit:prod": "npx eas-cli submit --platform all --latest"
+  },
+  "dependencies": {
+    "@app1/shared": "*",
+    "expo": "~58.1.5",
+    "expo-constants": "~58.0.6",
+    "expo-haptics": "~58.0.6",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-webview": "14.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}
